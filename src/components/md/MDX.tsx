@@ -59,6 +59,7 @@ const slugify = (str: string): string =>
 		.replace(/--+/g, "-"); // Replace multiple - with single -
 
 const createHeading = (level: number) => {
+	// biome-ignore lint/correctness/noComponentHookFactories: only called at module level, so each heading is created once
 	const Heading = ({ children }: { children: ReactNode }) => {
 		const slug = slugify(children as string);
 		return createElement(`h${level}`, { id: slug }, [

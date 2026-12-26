@@ -51,35 +51,35 @@ const STEPS = [
 	},
 ];
 
+const Pointer = ({
+	y,
+	at,
+	label,
+	accent,
+}: {
+	y: number;
+	at: string;
+	label: string;
+	accent?: boolean;
+}) => (
+	<g className="glide" style={{ transform: `translate(${xOf(at)}px, 0px)` }}>
+		<line
+			x1={0}
+			y1={y}
+			x2={0}
+			y2={176 + DIAGRAM.commitR}
+			stroke={accent ? DIAGRAM.accent : DIAGRAM.muted}
+			strokeWidth={1.25}
+		/>
+		<RefTag x={-(label.length * 7 + 12) / 2} y={y} label={label} accent={accent} />
+	</g>
+);
+
 export const FetchVsPullDiagram = () => {
 	const reduced = useDiagramMotion();
 	const { step, next, prev, reset } = useSteps(STEPS.length);
 	const s = STEPS[step];
 	const visible = COMMITS.filter((c) => xOf(s.remote) >= c.x);
-
-	const Pointer = ({
-		y,
-		at,
-		label,
-		accent,
-	}: {
-		y: number;
-		at: string;
-		label: string;
-		accent?: boolean;
-	}) => (
-		<g className="glide" style={{ transform: `translate(${xOf(at)}px, 0px)` }}>
-			<line
-				x1={0}
-				y1={y}
-				x2={0}
-				y2={176 + DIAGRAM.commitR}
-				stroke={accent ? DIAGRAM.accent : DIAGRAM.muted}
-				strokeWidth={1.25}
-			/>
-			<RefTag x={-(label.length * 7 + 12) / 2} y={y} label={label} accent={accent} />
-		</g>
-	);
 
 	return (
 		<DiagramFrame
